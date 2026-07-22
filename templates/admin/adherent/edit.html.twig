@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier un adhérent{% endblock %}
+
+{% block body %}
+    <h1>Modifier un adhérent</h1>
+    {{ include('admin/adherent/_form.html.twig', {button_label: 'Modifier'}) }}
+    <p><a href="{{ path('app_admin_adherent_index') }}">Retour à la liste</a></p>
+{% endblock %}

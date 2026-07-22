@@ -2,6 +2,7 @@
 
 namespace App\Repository;
 
+use App\Entity\Adherent;
 use App\Entity\Emprunt;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
@@ -39,5 +40,20 @@ class EmpruntRepository extends ServiceEntityRepository
             ->setParameter('maintenant', $maintenant ?? new \DateTimeImmutable())
             ->getQuery()
             ->getSingleScalarResult();
+    }
+
+    /**
+     * @return list<Emprunt>
+     */
+    public function findHistoriqueByAdherent(Adherent $adherent): array
+    {
+        return $this->createQueryBuilder('e')
+            ->addSelect('l')
+            ->innerJoin('e.livre', 'l')
+            ->andWhere('e.adherent = :adherent')
+            ->setParameter('adherent', $adherent)
+            ->orderBy('e.dateEmprunt', 'DESC')
+            ->getQuery()
+            ->getResult();
     }
 }

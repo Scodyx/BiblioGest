@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ adherent.prenom }} {{ adherent.nom }}{% endblock %}
+
+{% block body %}
+    <h1>{{ adherent.prenom }} {{ adherent.nom }}</h1>
+    <dl>
+        <dt>Numéro d’adhérent</dt><dd>{{ adherent.numeroAdherent }}</dd>
+        <dt>Nom</dt><dd>{{ adherent.nom }}</dd>
+        <dt>Prénom</dt><dd>{{ adherent.prenom }}</dd>
+        <dt>Email</dt><dd>{{ adherent.email }}</dd>
+        <dt>Date d’inscription</dt><dd>{{ adherent.dateInscription|date('d/m/Y H:i') }}</dd>
+        <dt>Nombre total d’emprunts</dt><dd>{{ historique|length }}</dd>
+    </dl>
+
+    <h2>Historique des emprunts</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Livre</th>
+                <th>Date d’emprunt</th>
+                <th>Retour prévu</th>
+                <th>Retour effectif</th>
+                <th>Statut</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for emprunt in historique %}
+            <tr>
+                <td>{{ emprunt.livre.titre }}</td>
+                <td>{{ emprunt.dateEmprunt|date('d/m/Y H:i') }}</td>
+                <td>{{ emprunt.dateRetourPrevue|date('d/m/Y H:i') }}</td>
+                <td>{{ emprunt.dateRetourEffective ? emprunt.dateRetourEffective|date('d/m/Y H:i') : '—' }}</td>
+                <td>
+                    {% if emprunt.dateRetourEffective %}
+                        Retourné
+                    {% elseif emprunt.dateRetourPrevue < date() %}
+                        En retard
+                    {% else %}
+                        En cours
+                    {% endif %}
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="5">Aucun emprunt enregistré.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <p><a href="{{ path('app_admin_adherent_edit', {id: adherent.id}) }}">Modifier</a></p>
+    <p><a href="{{ path('app_admin_adherent_index') }}">Retour à la liste</a></p>
+    {% if historique is empty %}
+        {{ include('admin/adherent/_delete_form.html.twig') }}
+    {% endif %}
+{% endblock %}

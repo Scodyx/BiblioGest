@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des adhérents{% endblock %}
+
+{% block body %}
+    <h1>Gestion des adhérents</h1>
+
+    <p><a href="{{ path('app_admin_adherent_new') }}">Ajouter un adhérent</a></p>
+    <p><a href="{{ path('app_admin_dashboard') }}">Retour au tableau de bord</a></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Numéro d’adhérent</th>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Email</th>
+                <th>Date d’inscription</th>
+                <th>Nombre d’emprunts</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for adherent in adherents %}
+            <tr>
+                <td>{{ adherent.numeroAdherent }}</td>
+                <td>{{ adherent.nom }}</td>
+                <td>{{ adherent.prenom }}</td>
+                <td>{{ adherent.email }}</td>
+                <td>{{ adherent.dateInscription|date('d/m/Y H:i') }}</td>
+                <td>{{ adherent.emprunts|length }}</td>
+                <td>
+                    <a href="{{ path('app_admin_adherent_show', {id: adherent.id}) }}">Voir</a>
+                    <a href="{{ path('app_admin_adherent_edit', {id: adherent.id}) }}">Modifier</a>
+                    {% if adherent.emprunts is empty %}
+                        {{ include('admin/adherent/_delete_form.html.twig') }}
+                    {% endif %}
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="7">Aucun adhérent enregistré.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
