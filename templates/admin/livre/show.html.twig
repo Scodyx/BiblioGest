@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ livre.titre }}{% endblock %}
+
+{% block body %}
+    <h1>{{ livre.titre }}</h1>
+    <dl>
+        <dt>Auteur</dt><dd>{{ livre.auteur }}</dd>
+        <dt>ISBN</dt><dd>{{ livre.isbn }}</dd>
+        <dt>Année</dt><dd>{{ livre.anneePublication }}</dd>
+        <dt>Catégorie</dt><dd>{{ livre.categorie }}</dd>
+        <dt>Disponibilité</dt><dd>{{ livre.disponible ? 'Disponible' : 'Indisponible' }}</dd>
+        <dt>Nombre total d’emprunts</dt><dd>{{ livre.emprunts|length }}</dd>
+    </dl>
+
+    <p><a href="{{ path('app_admin_livre_edit', {id: livre.id}) }}">Modifier</a></p>
+    <p><a href="{{ path('app_admin_livre_index') }}">Retour à la liste</a></p>
+    {% if livre.emprunts is empty %}
+        {{ include('admin/livre/_delete_form.html.twig') }}
+    {% endif %}
+{% endblock %}
