@@ -15,4 +15,29 @@ class EmpruntRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Emprunt::class);
     }
+
+    public function countEnCours(): int
+    {
+        return $this->count(['dateRetourEffective' => null]);
+    }
+
+    public function countRetournes(): int
+    {
+        return (int) $this->createQueryBuilder('e')
+            ->select('COUNT(e.id)')
+            ->andWhere('e.dateRetourEffective IS NOT NULL')
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    public function countEnRetard(?\DateTimeImmutable $maintenant = null): int
+    {
+        return (int) $this->createQueryBuilder('e')
+            ->select('COUNT(e.id)')
+            ->andWhere('e.dateRetourEffective IS NULL')
+            ->andWhere('e.dateRetourPrevue < :maintenant')
+            ->setParameter('maintenant', $maintenant ?? new \DateTimeImmutable())
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
 }

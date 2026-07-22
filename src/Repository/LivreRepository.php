@@ -70,4 +70,14 @@ class LivreRepository extends ServiceEntityRepository
     {
         return $this->find($id);
     }
+
+    public function countDisponibles(): int
+    {
+        return $this->count(['disponible' => true]);
+    }
+
+    public function countIndisponibles(): int
+    {
+        return $this->count(['disponible' => false]);
+    }
 }

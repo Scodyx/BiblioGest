@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tableau de bord administrateur{% endblock %}
+
+{% block body %}
+    <h1>Tableau de bord administrateur</h1>
+    <p>Administrateur connecté : {{ app.user.userIdentifier }}</p>
+
+    <section aria-labelledby="statistiques-livres">
+        <h2 id="statistiques-livres">Livres</h2>
+        <dl>
+            <dt>Total</dt><dd>{{ nombreLivres }}</dd>
+            <dt>Disponibles</dt><dd>{{ nombreLivresDisponibles }}</dd>
+            <dt>Indisponibles</dt><dd>{{ nombreLivresIndisponibles }}</dd>
+        </dl>
+    </section>
+
+    <section aria-labelledby="statistiques-adherents">
+        <h2 id="statistiques-adherents">Adhérents</h2>
+        <dl><dt>Total</dt><dd>{{ nombreAdherents }}</dd></dl>
+    </section>
+
+    <section aria-labelledby="statistiques-emprunts">
+        <h2 id="statistiques-emprunts">Emprunts</h2>
+        <dl>
+            <dt>Total</dt><dd>{{ nombreEmprunts }}</dd>
+            <dt>En cours</dt><dd>{{ nombreEmpruntsEnCours }}</dd>
+            <dt>Retournés</dt><dd>{{ nombreEmpruntsRetournes }}</dd>
+            <dt>En retard</dt><dd>{{ nombreEmpruntsEnRetard }}</dd>
+        </dl>
+    </section>
+
+    <p><a href="{{ path('app_home') }}">Voir le catalogue public</a></p>
+    <p><a href="{{ path('app_logout') }}">Déconnexion</a></p>
+{% endblock %}
