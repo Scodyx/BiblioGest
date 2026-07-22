@@ -1,0 +1,4 @@
+<form method="post" action="{{ path('app_admin_emprunt_return', {id: emprunt.id}) }}" onsubmit="return confirm('Confirmer le retour de ce livre ?');">
+    <input type="hidden" name="_token" value="{{ csrf_token('return-emprunt-' ~ emprunt.id) }}">
+    <button type="submit">Enregistrer le retour</button>
+</form>

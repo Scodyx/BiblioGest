@@ -56,4 +56,18 @@ class EmpruntRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
     }
+
+    /**
+     * @return list<Emprunt>
+     */
+    public function findAllWithRelations(): array
+    {
+        return $this->createQueryBuilder('e')
+            ->addSelect('l', 'a')
+            ->innerJoin('e.livre', 'l')
+            ->innerJoin('e.adherent', 'a')
+            ->orderBy('e.dateEmprunt', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
 }

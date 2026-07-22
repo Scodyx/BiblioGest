@@ -4,6 +4,7 @@ namespace App\Repository;
 
 use App\Entity\Livre;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -79,5 +80,13 @@ class LivreRepository extends ServiceEntityRepository
     public function countIndisponibles(): int
     {
         return $this->count(['disponible' => false]);
+    }
+
+    public function createDisponiblesPourEmpruntQueryBuilder(): QueryBuilder
+    {
+        return $this->createQueryBuilder('l')
+            ->andWhere('l.disponible = :disponible')
+            ->setParameter('disponible', true)
+            ->orderBy('l.titre', 'ASC');
     }
 }

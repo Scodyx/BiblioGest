@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Emprunt n° {{ emprunt.id }}{% endblock %}
+
+{% block body %}
+    <h1>Emprunt n° {{ emprunt.id }}</h1>
+    <dl>
+        <dt>Livre</dt><dd>{{ emprunt.livre.titre }}</dd>
+        <dt>Auteur</dt><dd>{{ emprunt.livre.auteur }}</dd>
+        <dt>Adhérent</dt><dd>{{ emprunt.adherent.nom }} {{ emprunt.adherent.prenom }}</dd>
+        <dt>Numéro d’adhérent</dt><dd>{{ emprunt.adherent.numeroAdherent }}</dd>
+        <dt>Date d’emprunt</dt><dd>{{ emprunt.dateEmprunt|date('d/m/Y H:i') }}</dd>
+        <dt>Retour prévu</dt><dd>{{ emprunt.dateRetourPrevue|date('d/m/Y H:i') }}</dd>
+        <dt>Retour effectif</dt><dd>{{ emprunt.dateRetourEffective ? emprunt.dateRetourEffective|date('d/m/Y H:i') : '—' }}</dd>
+        <dt>Statut</dt>
+        <dd>
+            {% if emprunt.dateRetourEffective %}Retourné
+            {% elseif emprunt.dateRetourPrevue < date() %}En retard
+            {% else %}En cours{% endif %}
+        </dd>
+    </dl>
+    <p><a href="{{ path('app_admin_emprunt_index') }}">Retour à la liste</a></p>
+    {% if emprunt.dateRetourEffective is null %}
+        {{ include('admin/emprunt/_return_form.html.twig') }}
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des emprunts{% endblock %}
+
+{% block body %}
+    <h1>Gestion des emprunts</h1>
+    <p><a href="{{ path('app_admin_emprunt_new') }}">Nouvel emprunt</a></p>
+    <p><a href="{{ path('app_admin_dashboard') }}">Retour au tableau de bord</a></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Identifiant</th><th>Livre</th><th>Adhérent</th><th>Date d’emprunt</th>
+                <th>Retour prévu</th><th>Retour effectif</th><th>Statut</th><th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for emprunt in emprunts %}
+            <tr>
+                <td>{{ emprunt.id }}</td>
+                <td>{{ emprunt.livre.titre }}</td>
+                <td>{{ emprunt.adherent.numeroAdherent }} — {{ emprunt.adherent.nom }} {{ emprunt.adherent.prenom }}</td>
+                <td>{{ emprunt.dateEmprunt|date('d/m/Y H:i') }}</td>
+                <td>{{ emprunt.dateRetourPrevue|date('d/m/Y H:i') }}</td>
+                <td>{{ emprunt.dateRetourEffective ? emprunt.dateRetourEffective|date('d/m/Y H:i') : '—' }}</td>
+                <td>
+                    {% if emprunt.dateRetourEffective %}Retourné
+                    {% elseif emprunt.dateRetourPrevue < date() %}En retard
+                    {% else %}En cours{% endif %}
+                </td>
+                <td>
+                    <a href="{{ path('app_admin_emprunt_show', {id: emprunt.id}) }}">Voir</a>
+                    {% if emprunt.dateRetourEffective is null %}
+                        {{ include('admin/emprunt/_return_form.html.twig') }}
+                    {% endif %}
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="8">Aucun emprunt enregistré.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
