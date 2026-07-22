@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Catalogue public - BiblioGest{% endblock %}
+
+{% block body %}
+    <h2>Catalogue des livres disponibles</h2>
+
+    <form method="get" action="{{ path('app_home') }}">
+        <label for="recherche">Recherche</label>
+        <input type="text" id="recherche" name="recherche" value="{{ recherche|default('') }}" placeholder="Titre ou auteur">
+
+        <label for="categorie">Catégorie</label>
+        <select id="categorie" name="categorie">
+            <option value="">Toutes les catégories</option>
+            {% for categorieOption in categories %}
+                <option value="{{ categorieOption }}" {% if categorieOption == categorie %}selected{% endif %}>
+                    {{ categorieOption }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Rechercher</button>
+        <a href="{{ path('app_home') }}">Réinitialiser</a>
+    </form>
+
+    <p>{{ nombreResultats }} résultat(s)</p>
+
+    {% if livres is empty %}
+        <p>Aucun livre ne correspond à votre recherche.</p>
+    {% else %}
+        <ul>
+            {% for livre in livres %}
+                <li>
+                    <strong>{{ livre.titre }}</strong> — {{ livre.auteur }}<br>
+                    Catégorie : {{ livre.categorie }}<br>
+                    Année : {{ livre.anneePublication }}<br>
+                    <a href="{{ path('app_livre_show', {'id': livre.id}) }}">Voir le détail</a><br>
+                    Disponible : {{ livre.disponible ? 'Oui' : 'Non' }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endblock %}

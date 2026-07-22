@@ -16,28 +16,58 @@ class LivreRepository extends ServiceEntityRepository
         parent::__construct($registry, Livre::class);
     }
 
-    //    /**
-    //     * @return Livre[] Returns an array of Livre objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('l')
-    //            ->andWhere('l.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('l.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
+    /**
+     * @return list<Livre>
+     */
+    public function rechercherDisponibles(?string $recherche = null, ?string $categorie = null): array
+    {
+        $recherche = $recherche !== null ? trim($recherche) : null;
+        $categorie = $categorie !== null ? trim($categorie) : null;
 
-    //    public function findOneBySomeField($value): ?Livre
-    //    {
-    //        return $this->createQueryBuilder('l')
-    //            ->andWhere('l.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
+        $queryBuilder = $this->createQueryBuilder('l')
+            ->andWhere('l.disponible = :disponible')
+            ->setParameter('disponible', true)
+            ->orderBy('l.titre', 'ASC');
+
+        if ($recherche !== null && $recherche !== '') {
+            $queryBuilder
+                ->andWhere(
+                    $queryBuilder->expr()->orX(
+                        'LOWER(l.titre) LIKE :recherche',
+                        'LOWER(l.auteur) LIKE :recherche',
+                    )
+                )
+                ->setParameter(
+                    'recherche',
+                    '%' . mb_strtolower($recherche, 'UTF-8') . '%'
+                );
+        }
+
+        if ($categorie !== null && $categorie !== '') {
+            $queryBuilder
+                ->andWhere('l.categorie = :categorie')
+                ->setParameter('categorie', $categorie);
+        }
+
+        return $queryBuilder->getQuery()->getResult();
+    }
+
+    /**
+     * @return list<string>
+     */
+    public function findCategoriesDisponibles(): array
+    {
+        return $this->createQueryBuilder('l')
+            ->select('DISTINCT l.categorie')
+            ->andWhere('l.disponible = :disponible')
+            ->setParameter('disponible', true)
+            ->orderBy('l.categorie', 'ASC')
+            ->getQuery()
+            ->getSingleColumnResult();
+    }
+
+    public function findForPublicShow(int $id): ?Livre
+    {
+        return $this->find($id);
+    }
 }

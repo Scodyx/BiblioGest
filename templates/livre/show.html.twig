@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ livre.titre }} - BiblioGest{% endblock %}
+
+{% block body %}
+    <h2>{{ livre.titre }}</h2>
+    <p><strong>Auteur :</strong> {{ livre.auteur }}</p>
+    <p><strong>ISBN :</strong> {{ livre.isbn }}</p>
+    <p><strong>Année de publication :</strong> {{ livre.anneePublication }}</p>
+    <p><strong>Catégorie :</strong> {{ livre.categorie }}</p>
+    <p><strong>Disponibilité :</strong> {{ livre.disponible ? 'Disponible' : 'Indisponible' }}</p>
+
+    <p><a href="{{ path('app_home') }}">Retour au catalogue</a></p>
+{% endblock %}
